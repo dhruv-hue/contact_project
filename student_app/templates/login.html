@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1877f2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #145db2;
+    }
+
+    .link {
+      margin-top: 15px;
+      display: block;
+      color: #1877f2;
+      text-decoration: none;
+    }
+
+    .contact-table {
+      width: 50%;
+      border-collapse: collapse;
+    }
+
+    .contact-table th,
+    .contact-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .contact-table th {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    .contact-table tr:nth-child(even) {
+      background: #fafafa;
+    }
+  </style>
+</head>
+
+<body>
+
+  {% csrf_token %}
+
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm" method="POST" action="/login/">
+      {% csrf_token %}
+
+      <input type="text" name="username" placeholder="Username" id="username" required>
+      <input type="password" name="password" placeholder="Password" id="password" required>
+      <button type="submit" >Login</button>
+    </form>
+
+    <a href="/register" class="link">Create New Account</a>
+    
+  </div>
+  <br>
+  <br>
+</body>
+</html>
